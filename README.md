@@ -1,11 +1,12 @@
 # Portfolio website
 
-A site for pitching web work to businesses around Americus, Georgia. It is plain HTML, CSS and JavaScript, so there is nothing to install or build.
+A site for pitching web work to small businesses. It is plain HTML, CSS and JavaScript, so there is nothing to install or build.
 
 - `index.html`: your own page
 - `demo/`: Big Pecan, a made-up home services company (four pages)
 - `assets/config.js`: your email, phone and form address
 - `assets/site.css`, `assets/demo.css`: the two designs
+- `assets/motion.js`: scroll animation and 3D on the main page
 - `assets/img/`: artwork
 
 ## See it

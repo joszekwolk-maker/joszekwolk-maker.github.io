@@ -26,7 +26,7 @@
   // Live previews of the demo, scaled to fit their frames
   $$('.view').forEach(v => {
     const f = $('iframe', v), w = +v.dataset.w, h = +v.dataset.h;
-    f.style.width = w + 'px'; f.style.height = h + 'px';
+    f.style.width = w + 'px'; f.style.height = (v.dataset.full || h) + 'px';
     const fit = () => { const s = v.clientWidth / w; f.style.transform = `scale(${s})`; v.style.height = h * s + 'px'; };
     new ResizeObserver(fit).observe(v); fit();
   });
