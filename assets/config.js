@@ -1,7 +1,7 @@
-// Your details. Fill these in before you show the site to anyone.
+// Your contact details.
 // Everything here is public once the site is online.
 window.SITE = {
-  email: "",         // shown in the contact section; the form opens an email to it
-  phone: "",         // shown in the contact section, for example "229-555-0100"
+  email: "joszekwolk@gmail.com",         // shown in the contact section; the form opens an email to it
+  phone: "229-947-1656",         // shown in the contact section
   formEndpoint: ""   // optional: address from a form service, so messages arrive without an email app
 };

@@ -16,9 +16,7 @@ Double-click `index.html`. To test it through a local web address instead:
 
 ## Before you show it to anyone
 
-1. Put your contact details in `assets/config.js`. Until then, the contact form says it isn't connected.
-2. Set your real prices in `index.html` and remove "Sample prices" from the note under them.
-3. Read the process and question sections in `index.html` and change anything you don't want to promise.
+Read the process and question sections in `index.html` and change anything you don't want to promise. Your contact details are in `assets/config.js`; your prices are in `index.html`.
 
 With only an email set, the form opens the visitor's email app. To get messages without that step, set `formEndpoint` to an address from a form service that accepts JSON.
 
