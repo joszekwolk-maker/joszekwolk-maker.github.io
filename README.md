@@ -6,7 +6,8 @@ A site for pitching web work to small businesses. It is plain HTML, CSS and Java
 - `demo/`: Big Pecan, a made-up home services company (four pages)
 - `assets/config.js`: your email, phone and form address
 - `assets/site.css`, `assets/demo.css`: the two designs
-- `assets/motion.js`: scroll animation and 3D on the main page
+- `assets/sketch.js`, `assets/sketch.css`: the hand-drawn pictures and how they move
+- `assets/motion.js`: the 3D scroll scenes on the main page
 - `assets/img/`: artwork
 
 ## See it

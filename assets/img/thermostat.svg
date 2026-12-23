@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
-<path fill="#ff8a6b" d="M0 0h800v600H0z"/><path fill="#ff5a36" d="M560 0h240v600H560z"/>
-<ellipse cx="418" cy="322" rx="196" ry="196" fill="#c23a1c"/><circle cx="400" cy="300" r="196" fill="#fff"/><circle cx="400" cy="300" r="164" fill="#28050e"/>
-<g fill="none" stroke-width="16" stroke-linecap="round"><path stroke="#5b1425" d="M313 387a123 123 0 1 1 174 0"/><path stroke="#9be1ff" d="M313 387a123 123 0 0 1 87-210"/></g><circle cx="400" cy="177" r="15" fill="#fff"/>
-<text x="400" y="334" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="100" fill="#fff">72</text><text x="400" y="376" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#9be1ff">Cooling</text>
-</svg>

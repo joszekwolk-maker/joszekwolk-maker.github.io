@@ -1,4 +1,4 @@
-// Shared by every page: menu, forms, gallery, scaled demo previews.
+// Shared by every page: menu, forms, packages, gallery.
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -23,13 +23,15 @@
     if (cfg.email) add('mailto:' + cfg.email, cfg.email);
   }
 
-  // Live previews of the demo, scaled to fit their frames
-  $$('.view').forEach(v => {
-    const f = $('iframe', v), w = +v.dataset.w, h = +v.dataset.h;
-    f.style.width = w + 'px'; f.style.height = (v.dataset.full || h) + 'px';
-    const fit = () => { const s = v.clientWidth / w; f.style.transform = `scale(${s})`; v.style.height = h * s + 'px'; };
-    new ResizeObserver(fit).observe(v); fit();
-  });
+  // Choosing a package starts the message for the visitor, unless they already wrote their own
+  const care = $('#care'), msg = $('#c-msg');
+  let filled = '', picked = '';
+  const fill = () => {
+    if (!picked || (msg.value && msg.value !== filled)) return;
+    msg.value = filled = `I'm interested in: ${picked}${care.checked ? ' with upkeep' : ''}.`;
+  };
+  $$('[data-pick]').forEach(b => b.addEventListener('click', () => { picked = b.dataset.pick; fill(); }));
+  if (care) care.addEventListener('change', fill);
 
   // Forms
   const problem = el => {
@@ -94,8 +96,8 @@
     const seen = () => shots.filter(s => !s.hidden);
     const show = i => {
       const list = seen(); at = (i + list.length) % list.length;
-      const src = $('img', list[at]), img = $('img', box);
-      img.src = src.src; img.alt = src.alt; $('p', box).textContent = $('strong', list[at]).textContent;
+      const pic = $("svg", list[at]).cloneNode(true); pic.classList.add("drawn", "alive");
+      $(".big", box).replaceChildren(pic); $('p', box).textContent = $('strong', list[at]).textContent;
     };
     shots.forEach(s => s.addEventListener('click', () => { show(seen().indexOf(s)); box.showModal(); }));
     $('[data-go=prev]', box).addEventListener('click', () => show(at - 1));
