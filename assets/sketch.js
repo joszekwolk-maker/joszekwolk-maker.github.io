@@ -112,7 +112,7 @@
     svg.replaceChildren(...groups);
   };
   const live = new IntersectionObserver(l => l.forEach(e => { e.target.classList.toggle('alive', e.isIntersecting); if (e.isIntersecting && e.intersectionRatio > .2) e.target.classList.add('drawn'); }), { threshold: [0, .25] });
-  document.querySelectorAll('svg[data-art]').forEach(svg => { if (svg.closest('[hidden]')) return; build(svg); if (still) svg.classList.add('drawn'); else { svg.classList.add('sketching'); live.observe(svg); } });
+  document.querySelectorAll('svg[data-art]').forEach(svg => { if (svg.closest('[hidden]') || !art[svg.dataset.art]) return; build(svg); if (still) svg.classList.add('drawn'); else { svg.classList.add('sketching'); live.observe(svg); } });
 
   // Content eases into place once
   if (!still) {

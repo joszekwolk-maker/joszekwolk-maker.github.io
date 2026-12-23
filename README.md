@@ -26,3 +26,7 @@ With only an email set, the form opens the visitor's email app. To get messages 
 
 - The demo pages are marked `noindex` so search engines don't list a company that doesn't exist.
 - The fonts come from Google Fonts. Offline, the site uses fonts already on the device.
+
+## Before each commit
+
+Run `sh stamp.sh`. It marks the css, js and picture links with a fingerprint, so visitors never see a new page with old files.
