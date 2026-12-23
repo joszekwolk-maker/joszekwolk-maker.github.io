@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 620">
+<defs>
+<linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0c9"/><stop offset="1" stop-color="#ffb27a"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff7a4d" stop-opacity=".55"/><stop offset="1" stop-color="#ff7a4d" stop-opacity="0"/></linearGradient>
+</defs>
+<!-- far trees and rooftops -->
+<path d="M0 330q60-70 130-30 50-80 140-30 70-60 150 0 90-70 170 0 80-60 160-10 90-70 190 0 70-50 150-10 90-70 180 0 80-60 160 0 80-50 170 10v340H0z" fill="#0d3d42"/>
+<!-- dark shops -->
+<g id="shops">
+<path d="M-20 200h300v340H-20z" fill="#0b3438"/><path d="M-20 200h300v22H-20zM10 180h240v20H10z" fill="#125056"/>
+<path d="M280 250h240v290H280z" fill="#0f444a"/><path d="M280 250h240v20H280zM360 226h80v24h-80z" fill="#17626a"/>
+<path d="M1080 226h260v314h-260z" fill="#0f444a"/><path d="M1080 226h260v22h-260z" fill="#17626a"/><path d="M1130 226q80-54 160 0z" fill="#17626a"/>
+<path d="M1340 180h280v360h-280z" fill="#0b3438"/><path d="M1340 180h280v24h-280z" fill="#125056"/>
+<g fill="#07282c">
+<path d="M20 256h52v78H20zM104 256h52v78h-52zM188 256h52v78h-52zM10 400h150v110H10zM184 400h62v140h-62z"/>
+<path d="M312 300h46v62h-46zM442 300h46v62h-46zM304 412h120v98H304zM442 412h54v128h-54z"/>
+<path d="M1110 284h50v66h-50zM1185 284h50v66h-50zM1260 284h50v66h-50zM1176 408h140v102h-140zM1104 408h54v132h-54z"/>
+<path d="M1372 246h54v84h-54zM1454 246h54v84h-54zM1536 246h54v84h-54zM1442 400h150v110h-150zM1364 400h58v140h-58z"/>
+</g>
+<path d="M0 372h250v24H0zM296 384h208v22H296zM1096 380h228v22h-228zM1356 372h250v24h-250z" fill="#1a6d75"/>
+</g>
+<!-- the lit shop -->
+<path d="M560 190h480v350H560z" fill="#c9341b"/><path d="M960 190h80v350h-80z" fill="#a52613"/>
+<path d="M548 168h504v26H548z" fill="#ff7a55"/><path d="M548 194h504v8H548z" fill="#8e1f0f"/>
+<path d="M610 224h380v58H610z" fill="#fff0dc"/><path d="M610 276h380v6H610z" fill="#e8c9a6"/>
+<text x="800" y="265" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="34" text-anchor="middle" fill="#062c30">YOUR BUSINESS</text>
+<path d="M590 366h250v140H590zM872 366h108v174H872z" fill="url(#w)"/>
+<path d="M590 432h250v6H590zM712 366h6v140h-6z" fill="#c9341b"/>
+<path d="M612 506v-34h40v34zM664 506v-52h30v52zM740 506v-28h70v28z" fill="#8a3a22"/><circle cx="760" cy="466" r="13" fill="#17626a"/><circle cx="790" cy="466" r="13" fill="#17626a"/>
+<circle cx="888" cy="462" r="5" fill="#8e1f0f"/><path d="M898 392h56v28h-56z" fill="#062c30"/><text x="926" y="412" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#fff0dc">OPEN</text>
+<g><path d="M574 306h452l22 56H552z" fill="#fff0dc"/><path d="M630 306h57l-9 56h-62zM743 306h57v56h-62zM857 306h56l12 56h-62zM970 306h56l22 56h-62z" fill="#ff4b2b"/><path d="M552 362h496v10H552z" fill="#8e1f0f" opacity=".5"/></g>
+<!-- pavement, street, light spill -->
+<path d="M0 540h1600v22H0z" fill="#2a7a80"/><path d="M0 562h1600v58H0z" fill="#051f22"/>
+<path d="M590 540h390l90 80H500z" fill="url(#g)"/>
+<path d="M60 590h120v6H60zM300 590h120v6H300zM1140 590h120v6h-120zM1400 590h120v6h-120z" fill="#2a7a80"/>
+<!-- street lamps -->
+<g fill="#051f22"><path d="M530 300h8v242h-8zM518 534h32v8h-32zM1062 300h8v242h-8zM1050 534h32v8h-32z"/></g>
+<g fill="#ffd9a0"><circle cx="534" cy="290" r="17"/><circle cx="1066" cy="290" r="17"/></g>
+<!-- browser window framing the shop -->
+<path d="M508 84h584a18 18 0 0 1 18 18v440H490V102a18 18 0 0 1 18-18zM498 144v390h604V144z" fill="#fff0dc" fill-rule="evenodd"/>
+<circle cx="520" cy="114" r="8" fill="#ff4b2b"/><circle cx="545" cy="114" r="8" fill="#17626a"/><circle cx="570" cy="114" r="8" fill="#e8a56a"/>
+<rect x="600" y="98" width="400" height="32" rx="16" fill="#062c30"/><text x="620" y="120" font-family="Arial,sans-serif" font-size="17" fill="#fff0dc">yourbusiness.com</text>
+</svg>

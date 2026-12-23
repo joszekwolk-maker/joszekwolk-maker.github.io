@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hours and free quotes | Big Pecan demo</title>
+<meta name="description" content="Sample quote form and hours for a made-up home services company in Americus, Georgia.">
+<meta name="theme-color" content="#28050e">
+<link rel="icon" href="../assets/img/pecan.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/demo.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="made"><p>Demo site for a made-up company, built by Joshua Wolkiewicz. <a href="../index.html">Get one for your business</a></p></div>
+<header class="top"><div class="in">
+<a class="name" href="index.html"><svg viewBox="0 0 34 42" aria-hidden="true"><path d="M17 0c11 9 17 18 15 28-1 8-7 14-15 14S3 36 2 28C0 18 6 9 17 0z" fill="#ff5a36"/><path d="M17 5v33M10 13c-4 8-4 15 0 23M24 13c4 8 4 15 0 23" stroke="#28050e" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>Big Pecan</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><a href="index.html">Home</a><a href="services.html">Services and prices</a><a href="work.html">Our work</a><a href="quote.html" aria-current="page">Hours and contact</a><a class="btn" href="tel:+12295550142">229-555-0142</a></nav>
+</div></header>
+<main id="main">
+<section class="page band"><div class="in"><h1>Get a free quote</h1><p class="lead">Tell us what's going on. If it's urgent, call.</p></div></section>
+<section class="band"><div class="in two">
+<div><h2>Call us</h2><a class="call" href="tel:+12295550142">229-555-0142</a><p class="now"><b data-open>Hours</b></p>
+<table class="hours"><tr><th scope="row">Monday to Friday</th><td>8 to 5</td></tr><tr><th scope="row">Saturday</th><td>9 to 1</td></tr><tr><th scope="row">Sunday</th><td>Urgent calls only</td></tr></table></div>
+<form data-mode="demo">
+<div class="f"><label for="q-name">Your name</label><input id="q-name" name="name" autocomplete="name" required data-need="Please enter your name." aria-describedby="q-name-err"><span class="err" id="q-name-err"></span></div>
+<div class="f"><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" autocomplete="tel" required data-need="Please enter a number we can call." aria-describedby="q-phone-err"><span class="err" id="q-phone-err"></span></div>
+<div class="f"><label for="q-service">Service</label><select id="q-service" name="service" required data-need="Please choose a service." aria-describedby="q-service-err"><option value="">Choose one</option><option>Heating and cooling</option><option>Plumbing</option><option>Electrical</option><option>Pecan Care plan</option><option>Not sure</option></select><span class="err" id="q-service-err"></span></div>
+<div class="f"><label for="q-time">Best time to visit</label><select id="q-time" name="time"><option>Any time</option><option>Weekday morning</option><option>Weekday afternoon</option><option>Saturday morning</option></select></div>
+<div class="f wide"><label for="q-msg">What's going on?</label><textarea id="q-msg" name="message" required data-need="Please describe the problem in a few words." aria-describedby="q-msg-err"></textarea><span class="err" id="q-msg-err"></span></div>
+<div class="wide"><button class="btn" type="submit">Request my quote</button></div>
+<div class="done" role="status"></div>
+</form>
+</div></section>
+</main>
+<footer><div class="in"><span>Big Pecan Home Services, Americus, Georgia</span><span>Mon to Fri 8 to 5, Sat 9 to 1</span><a href="tel:+12295550142">229-555-0142</a><a href="../index.html">Demo by Joshua Wolkiewicz</a></div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

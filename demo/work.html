@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Our work | Big Pecan demo</title>
+<meta name="description" content="Sample photo gallery for a made-up home services company in Americus, Georgia.">
+<meta name="theme-color" content="#28050e">
+<link rel="icon" href="../assets/img/pecan.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/demo.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="made"><p>Demo site for a made-up company, built by Joshua Wolkiewicz. <a href="../index.html">Get one for your business</a></p></div>
+<header class="top"><div class="in">
+<a class="name" href="index.html"><svg viewBox="0 0 34 42" aria-hidden="true"><path d="M17 0c11 9 17 18 15 28-1 8-7 14-15 14S3 36 2 28C0 18 6 9 17 0z" fill="#ff5a36"/><path d="M17 5v33M10 13c-4 8-4 15 0 23M24 13c4 8 4 15 0 23" stroke="#28050e" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>Big Pecan</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><a href="index.html">Home</a><a href="services.html">Services and prices</a><a href="work.html" aria-current="page">Our work</a><a href="quote.html">Hours and contact</a><a class="btn" href="tel:+12295550142">229-555-0142</a></nav>
+</div></header>
+<main id="main">
+<section class="page band"><div class="in"><h1>Our work</h1><p class="lead">Drawings stand in for photos in this demo. A real site would show your own jobs. Pick one to see it larger.</p></div></section>
+<section class="band"><div class="in">
+<div class="filters" role="group" aria-label="Show jobs by type"><button type="button" data-filter="All" aria-pressed="true">All</button><button type="button" data-filter="Heating and cooling" aria-pressed="false">Heating and cooling</button><button type="button" data-filter="Plumbing" aria-pressed="false">Plumbing</button><button type="button" data-filter="Electrical" aria-pressed="false">Electrical</button></div>
+<div class="shots">
+<button class="shot" type="button" data-kind="Heating and cooling"><img src="../assets/img/unit.svg" width="800" height="600" alt="Outdoor cooling unit beside a brick house"><strong>New outdoor unit</strong><span>Heating and cooling</span></button>
+<button class="shot" type="button" data-kind="Plumbing"><img src="../assets/img/heater.svg" width="800" height="600" alt="Water heater with copper pipes"><strong>Water heater swap</strong><span>Plumbing</span></button>
+<button class="shot" type="button" data-kind="Electrical"><img src="../assets/img/fan.svg" width="800" height="600" alt="Ceiling fan with a light in a living room"><strong>Living room fan</strong><span>Electrical</span></button>
+<button class="shot" type="button" data-kind="Plumbing"><img src="../assets/img/sink.svg" width="800" height="600" alt="Kitchen faucet over a sink below a window"><strong>Kitchen faucet</strong><span>Plumbing</span></button>
+<button class="shot" type="button" data-kind="Heating and cooling"><img src="../assets/img/thermostat.svg" width="800" height="600" alt="Round thermostat set to 72 degrees"><strong>Smart thermostat</strong><span>Heating and cooling</span></button>
+<button class="shot" type="button" data-kind="Electrical"><img src="../assets/img/porch.svg" width="800" height="600" alt="Front porch lit by two wall lamps at night"><strong>Porch lighting</strong><span>Electrical</span></button>
+</div></div></section>
+<dialog aria-label="Larger view"><img src="../assets/img/unit.svg" alt=""><div class="bar"><p></p><button type="button" data-go="prev">Previous</button><button type="button" data-go="next">Next</button><button type="button" data-go="close">Close</button></div></dialog>
+</main>
+<footer><div class="in"><span>Big Pecan Home Services, Americus, Georgia</span><span>Mon to Fri 8 to 5, Sat 9 to 1</span><a href="tel:+12295550142">229-555-0142</a><a href="../index.html">Demo by Joshua Wolkiewicz</a></div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
