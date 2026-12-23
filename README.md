@@ -4,6 +4,8 @@ A site for pitching web work to small businesses. It is plain HTML, CSS and Java
 
 - `index.html`: your own page
 - `demo/`: Big Pecan, a made-up home services company (four pages)
+- `flyer.html`: a one-page flyer to print; `404.html`: shown for broken links
+- `assets/img/share.jpg`: the picture people see when you text them the link
 - `assets/config.js`: your email, phone and form address
 - `assets/site.css`, `assets/demo.css`: the two designs
 - `assets/sketch.js`, `assets/sketch.css`: the hand-drawn pictures and how they move

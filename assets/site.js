@@ -26,12 +26,79 @@
   // Choosing a package starts the message for the visitor, unless they already wrote their own
   const care = $('#care'), msg = $('#c-msg');
   let filled = '', picked = '';
-  const fill = () => {
-    if (!picked || (msg.value && msg.value !== filled)) return;
-    msg.value = filled = `I'm interested in: ${picked}${care.checked ? ' with upkeep' : ''}.`;
-  };
+  const say = text => { if (!msg.value || msg.value === filled) msg.value = filled = text; };
+  const fill = () => { if (picked) say(`I'm interested in: ${picked}${care.checked ? ' with upkeep' : ''}.`); };
   $$('[data-pick]').forEach(b => b.addEventListener('click', () => { picked = b.dataset.pick; fill(); }));
+  $$('[data-say]').forEach(b => b.addEventListener('click', () => { picked = ''; say(b.dataset.say); }));
   if (care) care.addEventListener('change', fill);
+
+  // Call and text links, from config.js
+  const digits = (cfg.phone || '').replace(/\D/g, ''), tel = '+' + (digits.length === 10 ? '1' : '') + digits;
+  if (digits) {
+    $$('[data-tel]').forEach(a => { a.href = 'tel:' + tel; });
+    $$('[data-sms]').forEach(a => { a.href = `sms:${tel}?&body=${encodeURIComponent("Hi Joshua, I'd like to talk about a website.")}`; if (matchMedia('(pointer: coarse)').matches) a.hidden = false; });
+  }
+  $$('[data-phone]').forEach(el => { el.textContent = cfg.phone; });
+  $$('[data-email]').forEach(el => { el.textContent = cfg.email; });
+
+  // "Save my contact" makes a contact card on the visitor's device from config.js
+  const save = $('#save');
+  if (save && digits) {
+    save.hidden = false;
+    save.addEventListener('click', () => {
+      const card = ['BEGIN:VCARD', 'VERSION:3.0', 'N:Wolkiewicz;Joshua;;;', 'FN:Joshua Wolkiewicz', 'TITLE:Websites for small businesses', 'TEL;TYPE=CELL:' + tel, cfg.email && 'EMAIL:' + cfg.email, 'END:VCARD', ''].filter((x, i, l) => x || i === l.length - 1).join('\r\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([card], { type: 'text/vcard' })); a.download = 'Joshua Wolkiewicz.vcf';
+      a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    });
+  }
+
+  // The bar on phones appears after the opening section and steps aside at the contact form
+  const bar = $('.bar');
+  if (bar && digits) {
+    bar.hidden = false;
+    const away = new Set();
+    const io = new IntersectionObserver(l => { l.forEach(e => away[e.isIntersecting ? 'add' : 'delete'](e.target)); bar.classList.toggle('up', !away.size); });
+    [$('.hero'), $('.contact'), $('footer')].forEach(el => { away.add(el); io.observe(el); });
+  }
+
+  // Kinds of business
+  const kinds = $$('[data-kind]').filter(b => b.closest('.pick'));
+  const turn = (b, move) => kinds.forEach(x => {
+    const on = x === b, panel = $('#k-' + x.dataset.kind);
+    x.setAttribute('aria-pressed', on); panel.hidden = !on; panel.classList.toggle('turn', on && move);
+  });
+  kinds.forEach(b => b.addEventListener('click', () => turn(b, true)));
+  if (kinds.length) turn(kinds[0], false);
+
+  // Six questions about the visitor's current site
+  const card = $('.card');
+  if (card) {
+    const asks = $$('li', card), out = $('.score', card), send = $('#sendscore');
+    const tally = () => {
+      const on = asks.map(li => $('[aria-pressed=true]', li)), left = on.filter(b => !b).length;
+      if (left) { out.textContent = `${left} to go.`; send.hidden = true; return; }
+      const miss = on.filter(b => b.dataset.v === '0').map(b => b.dataset.fix), n = asks.length - miss.length;
+      const b = document.createElement('b'); b.textContent = `${n} out of ${asks.length}. `;
+      out.replaceChildren(b, n === 6 ? 'Your site covers the basics. You may not need a new one.' : n > 3 ? 'A few fixes would help.' : 'A new site would likely serve you better.');
+      send.hidden = n === 6;
+      send.dataset.text = `I checked my site: ${n} out of ${asks.length}. It needs: ${miss.join(', ')}.`;
+    };
+    asks.forEach(li => $$('button', li).forEach(b => b.addEventListener('click', () => { $$('button', li).forEach(x => x.setAttribute('aria-pressed', x === b)); tally(); })));
+    send.addEventListener('click', () => { picked = ''; say(send.dataset.text); });
+    $('#nosite').addEventListener('click', () => { picked = ''; say("I don't have a website yet."); $('#contact').scrollIntoView(); });
+  }
+
+  // Share: the phone's own share menu, or copy the link
+  const share = $('#share');
+  if (share) share.addEventListener('click', async () => {
+    const url = $('link[rel=canonical]').href;
+    try {
+      if (navigator.share) { await navigator.share({ title: document.title, url }); return; }
+      await navigator.clipboard.writeText(url); share.textContent = 'Link copied';
+      setTimeout(() => { share.textContent = 'Share this site'; }, 2500);
+    } catch (e) { if (e.name !== 'AbortError') prompt('Copy this link:', url); }
+  });
 
   // Before and after: drag anywhere on the picture, or use the arrow keys
   const ba = $('.ba');

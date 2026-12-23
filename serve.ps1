@@ -1,7 +1,7 @@
 # Serves this folder at http://localhost:8080 for testing. Press Ctrl+C to stop.
 param([int]$Port = 8080)
 $root = [IO.Path]::GetFullPath($PSScriptRoot)
-$types = @{ '.html'='text/html; charset=utf-8'; '.css'='text/css'; '.js'='text/javascript'; '.svg'='image/svg+xml'; '.jpg'='image/jpeg'; '.png'='image/png'; '.webp'='image/webp' }
+$types = @{ '.html'='text/html; charset=utf-8'; '.css'='text/css'; '.js'='text/javascript'; '.svg'='image/svg+xml'; '.jpg'='image/jpeg'; '.png'='image/png'; '.webp'='image/webp'; '.xml'='application/xml'; '.txt'='text/plain' }
 $server = New-Object Net.HttpListener
 $server.Prefixes.Add("http://localhost:$Port/")
 $server.Start()
