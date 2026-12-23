@@ -33,6 +33,32 @@
   $$('[data-pick]').forEach(b => b.addEventListener('click', () => { picked = b.dataset.pick; fill(); }));
   if (care) care.addEventListener('change', fill);
 
+  // Before and after: drag anywhere on the picture, or use the arrow keys
+  const ba = $('.ba');
+  if (ba) {
+    const range = $('input', ba);
+    let id = 0;
+    const put = v => { v = Math.min(100, Math.max(0, v)); range.value = v; ba.style.setProperty('--x', v + '%'); };
+    const stop = () => { cancelAnimationFrame(id); id = -1; };
+    const at = e => { const b = ba.getBoundingClientRect(); put((e.clientX - b.left) / b.width * 100); };
+    range.addEventListener('input', () => { stop(); put(+range.value); });
+    ba.addEventListener('pointerdown', e => { if (e.button) return; stop(); ba.setPointerCapture(e.pointerId); ba.classList.add('held'); at(e); });
+    ba.addEventListener('pointermove', e => { if (ba.classList.contains('held')) at(e); });
+    for (const t of ['pointerup', 'pointercancel']) ba.addEventListener(t, () => ba.classList.remove('held'));
+    // First time it comes into view, the new site wipes across the old one
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      put(94);
+      const io = new IntersectionObserver(l => {
+        if (!l.some(e => e.isIntersecting)) return;
+        io.disconnect(); if (id < 0) return;
+        let t0;
+        const go = t => { t0 ??= t; const k = Math.min(1, (t - t0) / 2000); put(94 - 46 * (k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2)); if (k < 1) id = requestAnimationFrame(go); };
+        id = requestAnimationFrame(go);
+      }, { threshold: .55 });
+      io.observe(ba);
+    }
+  }
+
   // Forms
   const problem = el => {
     const v = el.value.trim();
