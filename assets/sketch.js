@@ -33,6 +33,14 @@
     full: ['0 0 160 120', `<rect class="c" fill="var(--b)" x="78" y="20" width="70" height="90"/><rect x="72" y="6" width="68" height="88" rx="4" fill="var(--paper)"/><rect x="46" y="14" width="68" height="88" rx="4" fill="var(--paper)"/><rect x="20" y="22" width="68" height="88" rx="4" fill="var(--paper)"/><rect class="k" x="30" y="32" width="48" height="20"/><rect x="30" y="60" width="20" height="18"/><rect x="58" y="60" width="20" height="18"/><rect x="30" y="88" width="34" height="13" rx="6" fill="var(--a)"/>`],
     plane: ['0 0 420 150', `<path stroke-dasharray="none" d="M8 122C70 150 120 120 150 92C186 56 150 28 134 56C118 90 200 110 286 66"/><path d="M300 62L408 14L366 104L340 78Z" fill="var(--a)"/><path d="M340 78L408 14M340 78L336 108L352 90"/>`],
 
+    // The five layers of "What goes into your site"
+    page: ['0 0 360 460', `<rect class="c" fill="var(--b)" x="14" y="16" width="348" height="448"/><rect x="4" y="4" width="350" height="450" rx="8" fill="var(--paper)"/><g stroke="#cfcfcc" stroke-width="2"><rect stroke="#cfcfcc" stroke-width="2" x="26" y="26" width="308" height="118"/><rect stroke="#cfcfcc" stroke-width="2" x="26" y="176" width="178" height="138"/><rect stroke="#cfcfcc" stroke-width="2" x="236" y="176" width="98" height="138"/><rect stroke="#cfcfcc" stroke-width="2" x="26" y="346" width="308" height="88"/></g>`],
+    head: ['0 0 320 130', `<rect class="k" x="3" y="3" width="314" height="124" rx="8"/><path stroke="var(--a)" stroke-width="4" d="M24 108C70 101 130 104 188 105"/>`],
+    photo: ['0 0 190 150', `<rect x="3" y="3" width="184" height="144" rx="6" fill="var(--b)"/><circle class="c" fill="var(--a)" cx="150" cy="38" r="17"/><path d="M8 122C50 112 130 116 183 120"/><path d="M46 70V118H128V68" fill="var(--paper)"/><path d="M34 76L87 32L140 76Z" fill="var(--paper)"/><rect x="78" y="86" width="20" height="32" fill="var(--a)"/><path d="M53 83L70 84L69 100L54 99ZM61 84V99"/><path d="M105 84L122 83L121 99L106 100ZM113 84V99"/><path d="M158 118V88M158 90C140 88 142 62 158 60C174 62 176 88 158 90"/>`],
+    list: ['0 0 110 150', `<rect x="3" y="3" width="104" height="144" rx="6" fill="var(--paper)"/><path d="M12 42H98M12 74H98M12 106H98"/>`],
+    ask: ['0 0 320 100', `<rect x="3" y="3" width="314" height="94" rx="8" fill="var(--paper)"/><rect x="16" y="14" width="138" height="28" rx="5"/><rect x="166" y="14" width="138" height="28" rx="5"/><rect x="16" y="54" width="288" height="32" rx="16" fill="var(--a)"/><path d="M26 29H58M176 29H204"/>`],
+    me: ['0 0 400 420', `<rect class="c" fill="var(--b)" x="26" y="28" width="360" height="380"/><rect x="12" y="12" width="360" height="380" rx="10" fill="var(--paper)"/><path d="M40 330H344"/><circle cx="192" cy="138" r="46"/><path d="M106 330C106 240 132 204 192 204C252 204 278 240 278 330"/><rect x="118" y="252" width="148" height="78" rx="8" fill="var(--paper)"/><path d="M178 284L166 293L178 302M206 284L218 293L206 302"/>`],
+
     house: ['0 0 760 600', `<circle class="c" fill="var(--a)" cx="610" cy="128" r="62"/><circle class="c" fill="var(--b)" cx="126" cy="326" r="58"/>
       <path d="M20 546C220 538 520 552 742 542"/>
       <path d="M92 542C94 480 92 430 96 372M96 430L66 396M95 460L126 424"/><path d="M96 384C40 390 34 320 74 308C70 250 130 236 146 276C190 280 184 350 142 366C132 384 110 386 96 384"/>
@@ -104,7 +112,7 @@
     svg.replaceChildren(...groups);
   };
   const live = new IntersectionObserver(l => l.forEach(e => { e.target.classList.toggle('alive', e.isIntersecting); if (e.isIntersecting && e.intersectionRatio > .2) e.target.classList.add('drawn'); }), { threshold: [0, .25] });
-  document.querySelectorAll('svg[data-art]').forEach(svg => { build(svg); if (still) svg.classList.add('drawn'); else { svg.classList.add('sketching'); live.observe(svg); } });
+  document.querySelectorAll('svg[data-art]').forEach(svg => { if (svg.closest('[hidden]')) return; build(svg); if (still) svg.classList.add('drawn'); else { svg.classList.add('sketching'); live.observe(svg); } });
 
   // Content eases into place once
   if (!still) {
